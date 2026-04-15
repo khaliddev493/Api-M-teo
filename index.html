@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <!-- RGAA : indispensable pour le responsive mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Application météo de Khalid NOUGAOUI - Affiche la météo en temps réel d'une ville" />
+  <title>Météo App - Khalid NOUGAOUI</title>
+  <!-- Police Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/meteo_style.css"></head>
+<body>
+
+  <!-- RGAA : role="banner" identifie l'en-tête principal -->
+  <header class="header" role="banner">
+    <div class="header-contenu">
+      <div class="logo">🌤 Météo App</div>
+      <p class="sous-titre">Formation DWWM — Auxilia Nanterre</p>
+    </div>
+  </header>
+
+  <!-- RGAA : role="main" identifie le contenu principal -->
+  <main id="contenu-principal" role="main">
+
+    <!-- SECTION RECHERCHE -->
+    <!-- RGAA : aria-labelledby lie la section à son titre -->
+    <section id="recherche" class="section-recherche" aria-labelledby="titre-recherche">
+      <h1 id="titre-recherche" class="titre-recherche">Rechercher une ville</h1>
+
+      <!-- RGAA : novalidate = on gère la validation nous-mêmes en JS -->
+      <form
+        id="formulaire-recherche"
+        class="formulaire"
+        novalidate
+        aria-label="Formulaire de recherche météo"
+      >
+        <!-- RGAA : label obligatoire et lié à l'input avec for/id -->
+        <label for="ville" class="champ-label">
+          Nom de la ville
+          <span class="obligatoire" aria-label="champ obligatoire">*</span>
+        </label>
+
+        <div class="champ-groupe">
+          <input
+            type="text"
+            id="ville"
+            name="ville"
+            class="champ-input"
+            placeholder="Ex : Paris, Londres, Tokyo..."
+            required
+            aria-required="true"
+            aria-describedby="ville-erreur"
+            autocomplete="off"
+          />
+          <!-- RGAA : aria-live annonce les erreurs aux lecteurs d'écran -->
+          <span
+            id="ville-erreur"
+            class="erreur-message"
+            role="alert"
+            aria-live="polite"
+          ></span>
+        </div>
+
+        <button type="submit" class="btn-recherche" id="btn-rechercher">
+          🔍 Voir la météo
+        </button>
+      </form>
+    </section>
+
+    <!-- SECTION RÉSULTATS -->
+    <!-- RGAA : aria-live="polite" annonce les résultats aux lecteurs d'écran -->
+    <section
+      id="resultats"
+      class="section-resultats section-cachee"
+      aria-labelledby="titre-resultats"
+      aria-live="polite"
+    >
+      <h2 id="titre-resultats" class="sr-only">Résultats météo</h2>
+
+      <!-- Carte météo principale -->
+      <div class="carte-meteo" id="carte-meteo">
+
+        <!-- En-tête de la carte -->
+        <div class="carte-entete">
+          <!-- RGAA : aria-hidden sur l'icône décorative -->
+          <span class="icone-meteo" id="icone-meteo" aria-hidden="true">☀️</span>
+          <div class="carte-ville">
+            <h2 id="nom-ville" class="nom-ville">--</h2>
+            <p id="pays-ville" class="pays-ville">--</p>
+          </div>
+        </div>
+
+        <!-- Température principale -->
+        <div class="temperature-bloc">
+          <p class="temperature" id="temperature">--°C</p>
+          <p class="description" id="description">--</p>
+        </div>
+
+        <!-- Détails météo -->
+        <div class="details-meteo">
+
+          <div class="detail-item">
+            <!-- RGAA : aria-hidden sur les icônes décoratives -->
+            <span aria-hidden="true">💧</span>
+            <span class="detail-label">Humidité</span>
+            <span class="detail-valeur" id="humidite">--%</span>
+          </div>
+
+          <div class="detail-item">
+            <span aria-hidden="true">💨</span>
+            <span class="detail-label">Vent</span>
+            <span class="detail-valeur" id="vent">-- km/h</span>
+          </div>
+
+          <div class="detail-item">
+            <span aria-hidden="true">🌡️</span>
+            <span class="detail-label">Ressenti</span>
+            <span class="detail-valeur" id="ressenti">--°C</span>
+          </div>
+
+          <div class="detail-item">
+            <span aria-hidden="true">👁️</span>
+            <span class="detail-label">Visibilité</span>
+            <span class="detail-valeur" id="visibilite">-- km</span>
+          </div>
+
+        </div>
+
+      </div><!-- fin carte-meteo -->
+    </section>
+
+    <!-- SECTION ERREUR -->
+    <section
+      id="section-erreur"
+      class="section-erreur section-cachee"
+      role="alert"
+      aria-live="assertive"
+    >
+      <div class="carte-erreur">
+        <span aria-hidden="true">❌</span>
+        <p id="message-erreur">Une erreur est survenue.</p>
+        <button class="btn-reessayer" id="btn-reessayer">
+          Réessayer
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION CHARGEMENT -->
+    <section
+      id="section-chargement"
+      class="section-chargement section-cachee"
+      aria-live="polite"
+      aria-label="Chargement en cours"
+    >
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="texte-chargement">Recherche en cours...</p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <p>© 2025 Khalid NOUGAOUI — Formation DWWM, Auxilia Nanterre</p>
+    <p>Données météo : <a href="https://openweathermap.org" target="_blank" rel="noopener">OpenWeatherMap API</a></p>
+  </footer>
+
+  <script src="meteo_script.js"></script>
+</body>
+</html>

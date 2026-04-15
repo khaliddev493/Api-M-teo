@@ -1,0 +1,413 @@
+/* ================================================
+   MÉTÉO APP — CSS
+   Formation DWWM — Auxilia Nanterre
+   Khalid NOUGAOUI
+   ================================================ */
+
+/* 1. VARIABLES CSS */
+:root {
+  --couleur-principale  : #2563EB;   /* Bleu */
+  --couleur-accent      : #F59E0B;   /* Jaune */
+  --couleur-sombre      : #0F172A;   /* Fond sombre */
+  --couleur-texte       : #1E293B;   /* Texte foncé */
+  --couleur-texte-clair : #64748B;   /* Texte gris */
+  --couleur-fond        : #F8FAFC;   /* Fond clair */
+  --couleur-blanc       : #FFFFFF;
+  --couleur-erreur      : #EF4444;
+  --couleur-succes      : #22C55E;
+  --rayon-carte         : 16px;
+  --ombre-carte         : 0 4px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* 2. RESET DE BASE */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 3. HEADER */
+.header {
+  background-color: var(--couleur-sombre);
+  padding: 1rem 2rem;
+  text-align: center;
+}
+
+.header-contenu {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--couleur-blanc);
+  letter-spacing: 1px;
+}
+
+.sous-titre {
+  font-size: 0.85rem;
+  color: var(--couleur-texte-clair);
+  margin-top: 0.25rem;
+}
+
+/* 4. MAIN */
+main {
+  flex: 1;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  width: 100%;
+}
+
+/* 5. SECTION RECHERCHE */
+.section-recherche {
+  background-color: var(--couleur-blanc);
+  border-radius: var(--rayon-carte);
+  box-shadow: var(--ombre-carte);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.titre-recherche {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--couleur-texte);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* 6. FORMULAIRE */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.champ-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--couleur-texte);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.obligatoire {
+  color: var(--couleur-erreur);
+  margin-left: 4px;
+}
+
+.champ-groupe {
+  display: flex;
+  flex-direction: column;
+}
+
+.champ-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 2px solid #E2E8F0;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-fond);
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+/* RGAA : focus visible obligatoire */
+.champ-input:focus {
+  border-color: var(--couleur-principale);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.champ-input.erreur {
+  border-color: var(--couleur-erreur);
+}
+
+.champ-input.valide {
+  border-color: var(--couleur-succes);
+}
+
+.erreur-message {
+  font-size: 0.82rem;
+  color: var(--couleur-erreur);
+  margin-top: 0.3rem;
+  min-height: 1.2rem;
+  display: block;
+}
+
+.btn-recherche {
+  background-color: var(--couleur-principale);
+  color: var(--couleur-blanc);
+  border: none;
+  border-radius: 8px;
+  padding: 0.9rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+/* RGAA : focus visible sur le bouton */
+.btn-recherche:focus {
+  outline: 3px solid var(--couleur-accent);
+  outline-offset: 2px;
+}
+
+.btn-recherche:hover {
+  background-color: #1D4ED8;
+}
+
+.btn-recherche:active {
+  transform: scale(0.98);
+}
+
+/* 7. SECTION RÉSULTATS */
+.section-resultats {
+  margin-bottom: 1.5rem;
+}
+
+.carte-meteo {
+  background: linear-gradient(135deg, var(--couleur-principale), #1D4ED8);
+  border-radius: var(--rayon-carte);
+  box-shadow: var(--ombre-carte);
+  padding: 2rem;
+  color: var(--couleur-blanc);
+}
+
+.carte-entete {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.icone-meteo {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.nom-ville {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.pays-ville {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-top: 0.2rem;
+}
+
+.temperature-bloc {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.temperature {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.description {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-top: 0.5rem;
+  text-transform: capitalize;
+}
+
+/* 8. DÉTAILS */
+.details-meteo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.detail-item {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  text-align: center;
+}
+
+.detail-label {
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+
+.detail-valeur {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* 9. SECTION ERREUR */
+.section-erreur {
+  margin-bottom: 1.5rem;
+}
+
+.carte-erreur {
+  background-color: var(--couleur-blanc);
+  border: 2px solid var(--couleur-erreur);
+  border-radius: var(--rayon-carte);
+  padding: 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.carte-erreur span {
+  font-size: 2.5rem;
+}
+
+#message-erreur {
+  font-size: 1rem;
+  color: var(--couleur-erreur);
+  font-weight: 500;
+}
+
+.btn-reessayer {
+  background-color: var(--couleur-erreur);
+  color: var(--couleur-blanc);
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-reessayer:hover {
+  background-color: #DC2626;
+}
+
+.btn-reessayer:focus {
+  outline: 3px solid var(--couleur-accent);
+  outline-offset: 2px;
+}
+
+/* 10. SECTION CHARGEMENT */
+.section-chargement {
+  text-align: center;
+  padding: 2rem;
+}
+/* Spinner animé */
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid #E2E8F0;
+  border-top-color: var(--couleur-principale);
+  border-radius: 50%;
+  animation: tourner 0.8s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes tourner {
+  to { transform: rotate(360deg); }
+}
+
+.texte-chargement {
+  font-size: 1rem;
+  color: var(--couleur-texte-clair);
+}
+
+/* 11. UTILITAIRES */
+/* Classe pour cacher visuellement (accessible aux lecteurs d'écran) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Classe pour cacher/afficher les sections */
+.section-cachee {
+  display: none;
+}
+
+.section-visible {
+  display: block;
+}
+
+/* 12. FOOTER */
+.footer {
+  background-color: var(--couleur-sombre);
+  color: var(--couleur-texte-clair);
+  text-align: center;
+  padding: 1.2rem;
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+
+.footer a {
+  color: var(--couleur-accent);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.footer a:focus {
+  outline: 2px solid var(--couleur-accent);
+  outline-offset: 2px;
+}
+
+/* 13. RESPONSIVE — Mobile (max-width: 480px) */
+@media (max-width: 480px) {
+  .logo {
+    font-size: 1.4rem;
+  }
+
+  .section-recherche {
+    padding: 1.5rem;
+  }
+
+  .temperature {
+    font-size: 3rem;
+  }
+
+  .nom-ville {
+    font-size: 1.4rem;
+  }
+
+  .details-meteo {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+  }
+}
+
+/* 14. RGAA — Réduction des animations si demandé par l'OS */
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+    border-top-color: var(--couleur-principale);
+  }
+}
